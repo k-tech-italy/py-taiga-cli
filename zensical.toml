@@ -22,6 +22,7 @@ nav = [
     { "Setup" = "dev/setup.md" },
     { "Architecture" = "dev/architecture.md" },
     { "Testing" = "dev/testing.md" },
+    { "Release" = "dev/release.md" },
     { "Spec: show, delete, copy" = "dev/specs/show-delete-copy.md" },
   ] },
 ]
