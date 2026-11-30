@@ -11,3 +11,9 @@ build/
 dist/
 *.egg-info/
 site/
+
+# coverage
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/

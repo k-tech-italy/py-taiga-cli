@@ -12,6 +12,7 @@
 pytest                 # fast loop
 tox                    # full matrix: lint, 3.11–3.14, docs
 tox -e 3.13 -- -k auth # one env, extra pytest args after --
+tox -e 3.13 -- --cov --cov-report=term-missing  # coverage (config in pyproject.toml)
 ```
 
 ## Token benchmark
@@ -37,5 +38,7 @@ uv run --group bench python scripts/benchmark_tokens.py -P my-project --tokenize
 
 It is covered by `tests/test_benchmark_script.py` against the fake Taiga.
 
-CI (`.github/workflows/ci.yml`) runs tox on Linux, macOS and Windows. Docs are deployed to
-GitHub Pages by `.github/workflows/docs.yml` on pushes to `main`.
+CI (`.github/workflows/ci.yml`) runs tox on Linux, macOS and Windows. Its `coverage` job runs
+the 3.13 tests with coverage and uploads `coverage.xml` to Codecov; the upload is skipped when
+the `CODECOV_TOKEN` repository secret is not set. Docs are deployed to GitHub Pages by
+`.github/workflows/docs.yml` on pushes to `master`.
