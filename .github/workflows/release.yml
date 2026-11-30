@@ -1,0 +1,66 @@
+name: Release
+
+# Triggered by publishing a GitHub Release (Releases > Draft a new release).
+# The version comes from the release tag (uv-dynamic-versioning), e.g. v1.2.0 -> 1.2.0.
+# The tag must point to a commit on master. Publishing uses PyPI trusted publishing
+# (repository k-tech-italy/py-taiga-cli, workflow release.yml, environment pypi).
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # full history + tags for uv-dynamic-versioning and the branch check
+
+      - name: Check the tag is on master
+        run: |
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/master; then
+            echo "::error::Tag ${GITHUB_REF_NAME} ($GITHUB_SHA) is not on master; release from master only."
+            exit 1
+          fi
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Lint, tests and docs
+        run: uv run tox -e lint,3.13,docs
+
+      - name: Build sdist and wheel
+        run: uv build
+
+      - name: Check the built version matches the tag
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          if ! ls dist/*-"${version}"-*.whl >/dev/null 2>&1; then
+            echo "::error::No wheel for version ${version} (tag ${GITHUB_REF_NAME}). Built:"
+            ls dist
+            exit 1
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/taiga-cli/
+    permissions:
+      id-token: write # PyPI trusted publishing
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+      - uses: pypa/gh-action-pypi-publish@release/v1
