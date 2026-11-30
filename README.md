@@ -1,5 +1,12 @@
 # taiga-cli
 
+[![CI](https://img.shields.io/github/actions/workflow/status/k-tech-italy/py-taiga-cli/ci.yml?branch=develop&label=CI&logo=github&logoColor=white&style=flat-square)](https://github.com/k-tech-italy/py-taiga-cli/actions/workflows/ci.yml)
+[![Docs](https://img.shields.io/github/actions/workflow/status/k-tech-italy/py-taiga-cli/docs.yml?branch=master&label=docs&logo=github&logoColor=white&style=flat-square)](https://k-tech-italy.github.io/py-taiga-cli/)
+[![Coverage](https://img.shields.io/codecov/c/github/k-tech-italy/py-taiga-cli?style=flat-square)](https://codecov.io/gh/k-tech-italy/py-taiga-cli)
+[![PyPI version](https://img.shields.io/pypi/v/taiga-cli.svg?style=flat-square)](https://pypi.org/project/taiga-cli/)
+[![Python versions](https://img.shields.io/pypi/pyversions/taiga-cli.svg?style=flat-square)](https://pypi.org/project/taiga-cli/)
+[![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue?style=flat-square)](https://github.com/k-tech-italy/py-taiga-cli/blob/master/LICENSE.md)
+
 Token-efficient command-line client for [Taiga](https://taiga.io), designed primarily to be
 driven by AI agents. Works on Linux, macOS and Windows; credentials live in the OS keyring.
 
@@ -49,6 +56,7 @@ uv run --group bench python scripts/benchmark_tokens.py -P my-project --tokenize
 
 ## Documentation
 
+- Published site: <https://k-tech-italy.github.io/py-taiga-cli/>
 - User guide: [`docs/user/`](docs/user/index.md)
 - Developer guide: [`docs/dev/`](docs/dev/index.md)
 - Agent/contributor rules: [`AGENTS.md`](AGENTS.md)

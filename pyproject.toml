@@ -10,6 +10,10 @@ classifiers = [
     "Environment :: Console",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
 ]
 dependencies = [
     "click>=8.1",
@@ -58,6 +62,11 @@ addopts = "-ra --strict-markers"
 markers = [
     "live: hits a real Taiga instance (opt-in, run with `-m live`)",
 ]
+
+# --- coverage ---------------------------------------------------------------
+[tool.coverage.run]
+source = ["taiga_cli"]
+branch = true
 
 # --- ruff -------------------------------------------------------------------
 [tool.ruff]
