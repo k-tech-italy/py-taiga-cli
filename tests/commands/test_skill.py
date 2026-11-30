@@ -37,16 +37,16 @@ def test_install_claude(invoke, tmp_path: Path) -> None:
     result = invoke(None, "skill", "install", "--dest", str(tmp_path))
     target = tmp_path / "taiga-cli" / "SKILL.md"
     assert result.output == f"ok: {target}\n"
-    assert target.read_text() == skills.read_skill()
+    assert target.read_text(encoding="utf-8") == skills.read_skill()
 
 
 def test_install_agents_md_is_idempotent(tmp_path: Path) -> None:
     path = tmp_path / "AGENTS.md"
-    path.write_text("# Mine\n\nkeep me\n")
+    path.write_text("# Mine\n\nkeep me\n", encoding="utf-8")
     skills.install_agents_md(path)
-    once = path.read_text()
+    once = path.read_text(encoding="utf-8")
     skills.install_agents_md(path)
-    assert path.read_text() == once
+    assert path.read_text(encoding="utf-8") == once
     assert once.startswith("# Mine\n\nkeep me\n\n<!-- taiga-cli:begin -->\n")
     assert "name: taiga-cli" not in once  # frontmatter stripped
     assert once.count(skills.BEGIN) == 1
